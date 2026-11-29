@@ -140,6 +140,8 @@
       ]
     }
   },
-  "exempt": [],
-  "exemptReasons": {}
+  "exempt": ["adr/0007-docs-checks-before-docs-moves.md"],
+  "exemptReasons": {
+    "adr/0007-docs-checks-before-docs-moves.md": "A decision about image-resizer's own docs checks and why its pages do not move; no skill quotes it."
+  }
 }

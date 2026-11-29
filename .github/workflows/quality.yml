@@ -119,6 +119,13 @@ jobs:
       # and — the real new coverage — VALIDATE_GITHUB_ACTIONS_ZIZMOR, which
       # nothing in this repo runs today; it just never pushes a competing fix.
       fix: false
+      # The skills installed by `npx skills add vaam-apps/aa-ssdlc` (.agents/
+      # holds the files, the other four folders hold symlinks to it) are
+      # vendored and pinned by skills-lock.json; hand edits would read as drift
+      # and the next update overwrites them. Their tables and inline HTML fail
+      # MARKDOWN (MD060, MD033, MD037) and no change here can fix that. The
+      # same folders are in .prettierignore. Our own pages stay linted.
+      filter-regex-exclude: '(^|/)\.(agents|claude|goose|kiro|opencode)/'
     secrets:
       app-client-id: ${{ secrets.RELEASE_PLEASE_APP_CLIENT_ID }}
       app-private-key: ${{ secrets.RELEASE_PLEASE_APP_PRIVATE_KEY }}
