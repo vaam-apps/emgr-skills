@@ -1,2 +1,5 @@
 .agents/
 .claude/
+.goose/
+.kiro/
+.opencode/
