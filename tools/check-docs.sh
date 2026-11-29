@@ -9,11 +9,11 @@ skills=.agents/skills
 
 node "$skills/aa-context-budget/scripts/context-budget.mjs" --strict
 
-mapfile -t pages < <(git diff --name-only --diff-filter=d "$base"...HEAD -- '*.md' \
-  | grep -v -e '^\.agents/' -e '^\.claude/' -e '^\.goose/' -e '^\.kiro/' -e '^\.opencode/' \
-      -e '^skills/' -e '^CHANGELOG\.md$' || true)
+mapfile -t pages < <(git diff --name-only --diff-filter=d "$base"...HEAD -- '*.md' |
+	grep -v -e '^\.agents/' -e '^\.claude/' -e '^\.goose/' -e '^\.kiro/' -e '^\.opencode/' \
+		-e '^skills/' -e '^CHANGELOG\.md$' || true)
 if [ "${#pages[@]}" -eq 0 ]; then
-  echo "No changed Markdown pages."
-  exit 0
+	echo "No changed Markdown pages."
+	exit 0
 fi
 node "$skills/aa-plain-language/scripts/prose-check.mjs" --strict --diff "$base" "${pages[@]}"
