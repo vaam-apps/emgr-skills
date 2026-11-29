@@ -61,3 +61,18 @@ jobs:
         with:
           node-version: "22"
       - run: npx --yes prettier@3 --check "**/*.{md,json,yml}"
+
+  docs:
+    name: docs checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Docs checks
+        env:
+          BASE_REF: ${{ github.base_ref || 'main' }}
+        run: tools/check-docs.sh "origin/${BASE_REF}"
