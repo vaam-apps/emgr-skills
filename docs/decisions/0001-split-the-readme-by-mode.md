@@ -26,4 +26,4 @@ Decided 2026-11-29: `README.md` keeps the intro, the install command, the skills
 
 ## Confirmation
 
-`tools/check-docs.sh` runs the context budget and the prose check on changed pages (job `docs` in `verify.yml`). `npx skills add . --list` still lists the nine `emgr*` skills.
+`tools/check-docs.sh` runs the context budget and the prose check on changed pages (workflow `docs`, `.github/workflows/docs.yml`). `npx skills add . --list` still lists the nine `emgr*` skills.
