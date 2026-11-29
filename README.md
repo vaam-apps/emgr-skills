@@ -25,35 +25,6 @@ Start with `emgr`. It is the orientation skill and it routes to the rest.
 Adding more later is the same command with a different `--skill`;
 `--skill '*'` takes all nine.
 
-## Upgrading
-
-```bash
-npx skills update                    # every installed skill, from every source
-npx skills update emgr emgr-config   # just these
-npx skills ls                        # what is installed, and from where
-```
-
-`update` (alias `upgrade`) re-fetches from the default branch and rewrites the
-`computedHash` in `skills-lock.json`. **Commit that lockfile** — it, not the
-install command, is what pins you: a project keeps the exact content it
-installed until someone runs `update`. `npx skills experimental_install`
-restores a checkout from the lockfile, which is what a fresh clone or a CI job
-wants.
-
-**Before you upgrade, read [CHANGELOG.md](CHANGELOG.md)** — specifically the
-entries naming a claim that **stopped being true**, which is the thing that
-will break an integration written against the old page.
-
-**Do not upgrade blindly if you are pinned to an older emgr.** These skills
-track `main`. Pulling the latest ones onto a six-week-old checkout is exactly
-the case where a skill will confidently describe an option code or an
-environment variable your tree does not accept.
-[VERSIONING.md](VERSIONING.md) has the full policy.
-
-**Do not hand-edit an installed skill.** The lockfile hashes it, so a local
-edit reads as drift rather than as an intended change — and the next `update`
-silently overwrites it. Send a PR here instead.
-
 ## The skills
 
 | Skill                                                | Load it when                                                          |
@@ -68,58 +39,15 @@ silently overwrites it. Send a PR here instead.
 | [`emgr-ops`](skills/emgr-ops/)                       | Docker, Helm, compose, health, tracing                                |
 | [`emgr-tooling`](skills/emgr-tooling/)               | CI, tests, cargo-deny, release-please, commit messages                |
 
-## Why a separate repository
+## Documentation
 
-Two reasons, and the second is the load-bearing one.
-
-A skill is **installed, not cloned**. `npx skills add` fetches one directory
-into `.agents/skills/` and pins its hash in `skills-lock.json`. That works for
-any project that _calls_ emgr — someone building signed URLs from a CDN edge
-worker gets `emgr-url-api` and `emgr-security` without vendoring the whole
-tree.
-
-And skills must be able to **move at a different speed from the code**. A
-skill is not documentation-of-record; it is a briefing, and a briefing that has
-to clear the full CI gate to be corrected is a briefing nobody corrects.
-
-The cost of that separation is drift, and drift is what the gate below exists
-to refuse.
-
-## The parity rule
-
-> **Every feature lands in three places or it has not landed: the code, the
-> docs, and the skills.**
-
-A document that lags is worse than none, because people trust it. A skill that
-lags is worse still, because an agent does not merely trust it — it **acts** on
-it, at machine speed, across every session that loads it.
-
-So this repository ships a gate, and it fails in **both** directions:
-
-```bash
-node tools/verify-coverage.mjs /path/to/image-resizer
-```
-
-- **docs → skills.** An emgr documentation page — a page in the mkdocs tree
-  under `docs/`, an `adr/*.md`, a `helm/*/Chart.yaml`, or a `.roo/rules/*.md`
-  — that no skill claims fails the gate. That is the half that catches a
-  feature shipping with no briefing.
-- **skills → docs.** A path claimed in `coverage.json` that no longer exists
-  in image-resizer fails the gate. That is the half that catches a skill still
-  describing something that moved or was deleted.
-
-A one-directional gate rots in the direction nobody looks.
-
-`coverage.json` is the map. An entry earns its place by prose that actually
-covers the path — **the gate checks the claim exists; a reviewer checks it is
-true.** Green means "every documentation page is claimed by some skill and no
-skill cites a dead path". It cannot read prose, so it does **not** mean the
-claiming skill says anything true about that page.
-
-CI runs the gate against image-resizer's `main` daily and on every push, so a
-merge there that outruns this repository shows up here as a red build rather
-than as a confidently wrong agent three weeks later. The checkout is
-full-depth, deliberately — the gate asks git _when_ a page was added.
+| Page                                                                       | What it holds                                          |
+| -------------------------------------------------------------------------- | ------------------------------------------------------ |
+| [Upgrade the skills](docs/how-to/upgrade-the-skills.md)                    | `npx skills update`, the lockfile and the changelog    |
+| [Why a separate repository](docs/explanation/why-a-separate-repository.md) | Installed, not cloned; a different speed from the code |
+| [The parity rule](docs/explanation/the-parity-rule.md)                     | The docs-to-skills gate and `coverage.json`            |
+| [VERSIONING.md](VERSIONING.md)                                             | The versioning policy                                  |
+| [CONTRIBUTING.md](CONTRIBUTING.md)                                         | How to change a skill                                  |
 
 ## Versioning — read this before you trust a skill
 
