@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The docs checks CI runs (job `docs` in .github/workflows/verify.yml): the agent guide's word
+# The docs checks CI runs (workflow `docs`, .github/workflows/docs.yml): the agent guide's word
 # budget, and the prose check on the root and docs/ pages changed since the base. skills/** and
 # CHANGELOG.md are not checked. Usage: tools/check-docs.sh [base-ref]
 set -euo pipefail
