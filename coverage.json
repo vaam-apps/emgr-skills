@@ -19,7 +19,13 @@
         "src/lib.rs",
         "src/modules/router/router.rs",
         "src/modules/api/handler.rs",
-        "CHANGELOG.md"
+        "CHANGELOG.md",
+        "docs/architecture/README.md",
+        "docs/architecture/01-introduction-and-goals.md",
+        "docs/architecture/03-context-and-scope.md",
+        "docs/architecture/06-runtime-view.md",
+        "docs/architecture/09-architecture-decisions.md",
+        "docs/architecture/12-glossary.md"
       ]
     },
     "emgr-url-api": {
@@ -33,7 +39,9 @@
         "src/modules/negotiation.rs",
         "src/models/params.rs",
         "src/modules/api/resize.rs",
-        "src/modules/api/download.rs"
+        "src/modules/api/download.rs",
+        "docs/user-guide/processing-options.md",
+        "docs/user-guide/processing-options-tuning.md"
       ]
     },
     "emgr-security": {
@@ -61,7 +69,9 @@
         "src/services/image",
         "src/services/image/handler.rs",
         "src/services/image/avif_codec.rs",
-        "src/services/resize/handler.rs"
+        "src/services/resize/handler.rs",
+        "docs/architecture/04-solution-strategy.md",
+        "docs/architecture/security-codecs-and-cache-keys.md"
       ]
     },
     "emgr-storage-cache": {
@@ -89,7 +99,8 @@
         "src/config/mod.rs",
         "src/config/performance.rs",
         "src/modules/utils/cgroup.rs",
-        ".github/scripts/check_env_docs.py"
+        ".github/scripts/check_env_docs.py",
+        "docs/architecture/08-crosscutting-concepts.md"
       ]
     },
     "emgr-performance": {
@@ -103,7 +114,14 @@
         "src/modules/router/middlewares.rs",
         "src/bin/benchmark.rs",
         ".github/scripts/bench_gate.py",
-        ".cargo/config.toml"
+        ".cargo/config.toml",
+        "docs/architecture/10-quality-requirements.md",
+        "PERFORMANCE_IMAGE_PROCESSING.md",
+        ".bench-baseline/BASELINE-2026-08-21.md",
+        ".bench-baseline/BASELINE-post-67.md",
+        ".bench-baseline/BASELINE-real-photo-fixtures.md",
+        "bench-imgproxy/fairness.md",
+        "bench-imgproxy/scenarios.md"
       ]
     },
     "emgr-ops": {
@@ -140,8 +158,12 @@
       ]
     }
   },
-  "exempt": ["adr/0007-docs-checks-before-docs-moves.md"],
+  "exempt": [
+    "adr/0007-docs-checks-before-docs-moves.md",
+    "adr/0006-pure-rust-codecs.md"
+  ],
   "exemptReasons": {
-    "adr/0007-docs-checks-before-docs-moves.md": "A decision about image-resizer's own docs checks and why its pages do not move; no skill quotes it."
+    "adr/0007-docs-checks-before-docs-moves.md": "A decision about image-resizer's own docs checks and why its pages do not move; no skill quotes it. Superseded on 2026-12-03 by ADR 0008, which moved the pages; a stub since then.",
+    "adr/0006-pure-rust-codecs.md": "Added after the baseline and, since 2026-12-03, a stub naming the decision; the codec change it records is not yet folded into emgr-image-pipeline."
   }
 }

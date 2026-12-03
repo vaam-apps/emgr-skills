@@ -137,12 +137,19 @@ provides both kinds.
   configuration the headline ratios are drawn from, plus the traps that
   produced misleading intermediate readings: encoder-profile defaults,
   redirect-blended metrics, DCT-scale thresholds, the PNG compression level.
+  Since 2026-12-03 it is split: the 2026-08-21 baselines, the post-#67
+  baseline and the real-photo fixtures are `BASELINE-*.md` beside it.
 - **`.bench-baseline/P0-COMPARISON.md`** — the before/after for the first
   optimisation wave.
 - **`bench-imgproxy/`** — the three-way end-to-end harness (k6 driver, nginx
-  origin, compose stack) behind the cold/warm numbers.
+  origin, compose stack) behind the cold/warm numbers. Its README keeps the
+  quick start; `fairness.md` and `scenarios.md` hold the rest (2026-12-03).
 - **`PERFORMANCE_OPTIMIZATIONS.md`** — the mechanism-level writeup. **Its
-  `ENABLE_HTTP2` paragraph is stale**; see `emgr-config`.
+  `ENABLE_HTTP2` paragraph is stale**; see `emgr-config`. Its concurrency
+  bounds and image-processing sections are `PERFORMANCE_IMAGE_PROCESSING.md`
+  since 2026-12-03.
+- **`docs/architecture/10-quality-requirements.md`** — the README's
+  performance section, moved there on 2026-12-03.
 
 ## Build tuning that was silently doing nothing
 

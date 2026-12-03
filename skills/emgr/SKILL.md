@@ -112,8 +112,8 @@ manifest key` — so the AVX2/FMA tuning this project documented was never
 | `src/services/`                                   | The work: `image` (codecs), `resize` (orchestration + single-flight), `storage`, `cache`, `health`, `metrics`                                |
 | `src/config/`                                     | `PerformanceConfig` and the three `PERFORMANCE_PROFILE` presets                                                                              |
 | `src/bin/`                                        | `healthcheck` (the container `HEALTHCHECK`) and `benchmark`                                                                                  |
-| `docs/`                                           | The mkdocs tree, published to GitHub Pages. 14 pages as of `446c4df6`                                                                        |
-| `adr/`                                            | Five decision records. **`0004` is superseded by `0005`** and says so in its own header                                                      |
+| `docs/`                                           | The mkdocs tree, published to GitHub Pages. 14 pages as of `446c4df6`; since 2026-12-03 also the arc42, in `docs/architecture/`              |
+| `adr/`                                            | Since 2026-12-03, a stub per decision record, naming it; the full text is no longer in the repository. Read it at `5213c93`                  |
 | `benches/`, `bench-imgproxy/`, `.bench-baseline/` | criterion micro-benchmarks, the three-way imgproxy harness, and the measured record                                                          |
 | `helm/emgr`, `helm/serverless`                    | Deployment chart and Knative scale-to-zero chart                                                                                             |
 | `.roo/rules/`                                     | The repo's agent rules. **There is no `AGENTS.md` and no `CLAUDE.md` here**                                                                  |
@@ -130,12 +130,14 @@ sentences are worth more than the tour:
   produced misleading intermediate readings (the PNG compression-level trap, the
   JPEG encoder-profile default, redirect-blended metrics).
 - **`adr/0004`** — kept in the tree marked superseded, with its numbers voided,
-  rather than deleted.
+  rather than deleted. _(Since 2026-12-03 every `adr/` file is a stub; read
+  the full text with `git show 5213c93:adr/0004-avif-measurement.md`.)_
 
 The README does the same at the top level: it states plainly that emgr is
 **roughly 3.48x slower on p50 than imgproxy v4.0.13 on a cold cache** and
 refuses to present the warm-cache number as a processing-speed win. Match that
-register.
+register. _(Since 2026-12-03 that README section is
+`docs/architecture/10-quality-requirements.md`.)_
 
 ## Which skill to load
 

@@ -19,7 +19,15 @@ equivalent material here is distributed across `docs/about/changelog.md`,
 `.bench-baseline/BASELINE.md`, and the doc comments in the source, which are
 unusually dense and worth reading directly.
 
+Since 2026-12-03 the README is short and points at `docs/architecture/`, the
+arc42. Each `adr/` file is a stub. To read an ADR's text, use `5213c93`, the
+last commit before the move: `git show 5213c93:adr/<file>`.
+
 ## A superseded ADR stays in the tree
+
+_Until 2026-12-03. Since then every `adr/` file is a stub that names its
+decision. `docs/architecture/09-architecture-decisions.md` lists them with
+their status. What follows describes the ADR text at `446c4df6`._
 
 `adr/0004-avif-measurement.md` opens with **⚠️ SUPERSEDED** and states that
 every number in it describes encoders the service no longer ships. It names the
@@ -37,6 +45,8 @@ that the table's PNG figure used to read `1.71 ms` because the bench measured
 the `image` crate's default `CompressionType::Fast`, which production never
 uses; the production path builds `CompressionType::Best`, at `98.93 ms` — about
 56x more. The README reproduces the correction rather than just the new number.
+_(Since 2026-12-03 `BASELINE.md` keeps that section and moves the 2026-08-21
+baselines and the real-photo fixtures to `BASELINE-*.md` beside it.)_
 
 Follow the same style when you correct a skill.
 
@@ -112,3 +122,22 @@ owner in the URL is wrong. **When you cite one of these in a skill, rewrite the
 owner to `vaam-apps`** rather than copying the link out of the source. Do not
 read a `vaam-store` URL as evidence of a different repository — and do not
 treat one as a working link either.
+
+## Where the README's sections went (2026-12-03)
+
+image-resizer's docs revamp of 2026-12-03 kept every path this repository
+claims and moved text, word for word, to these pages:
+
+| Was                                             | Is now                                                                                  |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------- |
+| README: URL shape, request flow                 | `docs/architecture/06-runtime-view.md`                                                  |
+| README: image engine                            | `docs/architecture/04-solution-strategy.md`                                             |
+| README: storage backends                        | `docs/architecture/components.md`                                                       |
+| README: configuration, observability            | `docs/architecture/08-crosscutting-concepts.md`                                         |
+| README: performance                             | `docs/architecture/10-quality-requirements.md`                                          |
+| `adr/*.md` text                                 | Stubs; titles and status in `docs/architecture/09-architecture-decisions.md`            |
+| Overview: security boundary, codecs, cache keys | `docs/architecture/security-codecs-and-cache-keys.md`                                   |
+| API reference: processing options               | `docs/user-guide/processing-options.md`, `docs/user-guide/processing-options-tuning.md` |
+
+The arc42 index is `docs/architecture/README.md`; `01-introduction-and-goals.md`,
+`03-context-and-scope.md` and `12-glossary.md` are new text.
